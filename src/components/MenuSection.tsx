@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Heart, Info, Leaf, Search, SearchX, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { categories, categoryImages, categoryLabels, formatPrice, itemDescription, itemName, menuItems } from '../data/menu';
+import { categories, categoryLabels, formatPrice, itemDescription, itemName, menuItemImage, menuItems } from '../data/menu';
 import type { CategoryId, MenuItem } from '../types';
 import MenuItemModal from './MenuItemModal';
 import { SectionHeading } from './ui';
@@ -70,7 +70,7 @@ export default function MenuSection({ onNavigate }: { onNavigate: (section: stri
                     transition={{ duration: 0.35, delay: Math.min(index * 0.035, 0.25) }}
                     onClick={() => setSelected(item)}
                   >
-                    <div className="menu-card-image"><img src={item.image || categoryImages[item.category]} alt={itemName(item, lang)} loading="lazy" /><div className="menu-card-image-shade" />{item.isNew && <span className="new-badge">{t('new')}</span>}<button className={`favorite-button ${favorites.includes(item.id) ? 'active' : ''}`} onClick={(event) => { event.stopPropagation(); toggleFavorite(item.id); }} aria-label={favorites.includes(item.id) ? t('removeFavorite') : t('addFavorite')}><Heart size={16} fill={favorites.includes(item.id) ? 'currentColor' : 'none'} /></button><span className="menu-card-arrow"><ArrowUpRight size={17} /></span></div>
+                    <div className="menu-card-image"><img src={menuItemImage(item)} alt={itemName(item, lang)} loading="lazy" /><div className="menu-card-image-shade" />{item.isNew && <span className="new-badge">{t('new')}</span>}<button className={`favorite-button ${favorites.includes(item.id) ? 'active' : ''}`} onClick={(event) => { event.stopPropagation(); toggleFavorite(item.id); }} aria-label={favorites.includes(item.id) ? t('removeFavorite') : t('addFavorite')}><Heart size={16} fill={favorites.includes(item.id) ? 'currentColor' : 'none'} /></button><span className="menu-card-arrow"><ArrowUpRight size={17} /></span></div>
                     <div className="menu-card-body"><div className="menu-card-category">{categoryLabels[item.category][lang]}{item.popular && <span><Sparkles size={11} />{t('popular')}</span>}</div><h3>{itemName(item, lang)}</h3><p>{itemDescription(item, lang)}</p><div className="menu-card-bottom"><strong>{formatPrice(item.price, lang)}</strong><span className="menu-card-tags">{item.vegetarian && <Leaf size={14} />}{item.spicy && <span className="spicy-dot">●</span>}</span></div></div>
                   </motion.article>
                 ))}
@@ -82,6 +82,7 @@ export default function MenuSection({ onNavigate }: { onNavigate: (section: stri
           <div className="empty-search"><span><SearchX size={30} /></span><h3>{t('noResults')}</h3><p>{t('noResultsText')}</p><button className="button button-gold" onClick={reset}>{t('resetFilters')}</button></div>
         )}
         <div className="menu-footnote"><Info size={15} /><span>{t('menuNote')}</span></div>
+        <div className="menu-footnote image-concept-note"><Info size={15} /><span>{t('imageConceptNote')}</span></div>
       </div>
       <MenuItemModal item={selected} onClose={() => setSelected(null)} onReserve={() => onNavigate('reservation')} isFavorite={selected ? favorites.includes(selected.id) : false} onToggleFavorite={toggleFavorite} />
     </section>

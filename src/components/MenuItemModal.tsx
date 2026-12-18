@@ -1,13 +1,13 @@
 import { ArrowUpRight, CalendarDays, Heart, Leaf, Flame, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { categoryImages, categoryLabels, formatPrice, itemDescription, itemName } from '../data/menu';
+import { categoryLabels, formatPrice, itemDescription, itemName, menuItemImage } from '../data/menu';
 import type { MenuItem } from '../types';
 import { Modal } from './ui';
 
 export default function MenuItemModal({ item, onClose, onReserve, isFavorite, onToggleFavorite }: { item: MenuItem | null; onClose: () => void; onReserve: () => void; isFavorite: boolean; onToggleFavorite: (id: string) => void }) {
   const { lang, t } = useApp();
   if (!item) return <Modal open={false} onClose={onClose} label={t('itemDetails')}><span /></Modal>;
-  const image = item.image || categoryImages[item.category];
+  const image = menuItemImage(item);
   return (
     <Modal open={Boolean(item)} onClose={onClose} label={t('itemDetails')} className="menu-item-modal">
       <div className="menu-modal-image"><img src={image} alt={itemName(item, lang)} /><span className="menu-modal-category">{categoryLabels[item.category][lang]}</span></div>

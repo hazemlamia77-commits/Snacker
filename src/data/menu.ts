@@ -14,8 +14,13 @@ const make = (
   category,
   name: typeof name === 'string' ? same(name) : name,
   price,
+  image: `/images/menu/${id}.jpg`,
   ...extra,
 });
+
+/** Every catalogue entry has its own optimized image; never share a category photo. */
+export const menuItemImage = (item: Pick<MenuItem, 'id' | 'image'>): string =>
+  item.image || `/images/menu/${item.id}.jpg`;
 
 export const categoryLabels: Record<CategoryId, LocalText> = {
   turkish: txt('المطبخ التركي', 'Spécialités turques', 'Turkish specialties', 'Türk mutfağı'),
@@ -45,20 +50,6 @@ export const categoryDescriptions: Record<CategoryId, LocalText> = {
   desserts: txt('لمسة حلوة تركية وأوروبية لإنهاء اللحظة.', 'Une touche sucrée turque et européenne pour finir le moment.', 'A Turkish and European sweet finish to the moment.', 'Anı tatlı bir Türk ve Avrupa dokunuşuyla bitirin.'),
 };
 
-export const categoryImages: Record<CategoryId, string> = {
-  turkish: '/images/grill.jpg',
-  burgers: '/images/burger.jpg',
-  tacos: '/images/shawarma.jpg',
-  fajitas: '/images/grill.jpg',
-  tenders: '/images/burger.jpg',
-  plats: '/images/shawarma.jpg',
-  sandwiches: '/images/shawarma.jpg',
-  salads: '/images/hero-feast.jpg',
-  hot: '/images/grill.jpg',
-  drinks: '/images/drinks.jpg',
-  desserts: '/images/baklava.jpg',
-};
-
 export const categories: { id: CategoryId | 'all'; label: LocalText }[] = [
   { id: 'all', label: txt('الكل', 'Tout', 'All', 'Tümü') },
   ...(['turkish', 'burgers', 'tacos', 'fajitas', 'tenders', 'plats', 'sandwiches', 'salads', 'hot', 'drinks', 'desserts'] as CategoryId[]).map((id) => ({ id, label: categoryLabels[id] })),
@@ -70,17 +61,17 @@ export const categories: { id: CategoryId | 'all'; label: LocalText }[] = [
  */
 export const menuItems: MenuItem[] = [
   // Turkish kitchen — Sandviçlerimiz / Yemeklerimiz / Meze / İçecekler
-  make('balik-durum', 'turkish', txt('لفافة السمك · Balık Dürüm', 'Balık Dürüm', 'Fish wrap', 'Balık Dürüm'), 650, { featured: true, popular: true, image: '/images/grill.jpg', description: txt('لفافة سمك تركية مع خضار طازجة.', 'Wrap de poisson turc aux légumes frais.', 'Turkish fish wrap with fresh vegetables.', 'Taze sebzeli Türk balık dürüm.') }),
+  make('balik-durum', 'turkish', txt('لفافة السمك · Balık Dürüm', 'Balık Dürüm', 'Fish wrap', 'Balık Dürüm'), 650, { featured: true, popular: true, description: txt('لفافة سمك تركية مع خضار طازجة.', 'Wrap de poisson turc aux légumes frais.', 'Turkish fish wrap with fresh vegetables.', 'Taze sebzeli Türk balık dürüm.') }),
   make('gozleme-et', 'turkish', txt('غوزلمه لحم', 'Gözleme : Et', 'Beef gözleme', 'Etli Gözleme'), 450, { popular: true }),
   make('gozleme-ispanak', 'turkish', txt('غوزلمه سبانخ', 'Gözleme : Ispanak', 'Spinach gözleme', 'Ispanaklı Gözleme'), 200, { vegetarian: true }),
   make('gozleme-peynir', 'turkish', txt('غوزلمه جبن', 'Gözleme : Peynir', 'Cheese gözleme', 'Peynirli Gözleme'), 350, { vegetarian: true }),
   make('gozleme-domates', 'turkish', txt('غوزلمه طماطم', 'Gözleme : Domates', 'Tomato gözleme', 'Domatesli Gözleme'), 200, { vegetarian: true }),
-  make('sis-tavuk', 'turkish', txt('٢ شيش طاووق', '2 Şiş Tavuk', '2 chicken skewers', '2 Şiş Tavuk'), 800, { featured: true, popular: true, image: '/images/grill.jpg' }),
+  make('sis-tavuk', 'turkish', txt('٢ شيش طاووق', '2 Şiş Tavuk', '2 chicken skewers', '2 Şiş Tavuk'), 800, { featured: true, popular: true }),
   make('kepab', 'turkish', txt('٢ شيش كباب', '2 Kepab', '2 kebabs', '2 Kepab'), 1000, { popular: true, spicy: true }),
   make('kofte', 'turkish', txt('٤ كفتة', '4 Köfte', '4 köfte', '4 Köfte'), 750),
   make('kanat', 'turkish', txt('٤ أجنحة دجاج', '4 Kanat', '4 chicken wings', '4 Kanat'), 500, { spicy: true }),
   make('tavuk-but', 'turkish', txt('١ فخذ دجاج', '1 Tavuk but', '1 chicken leg', '1 Tavuk but'), 600),
-  make('karisik-izgara-tabagi', 'turkish', txt('طبق مشاوي مشكلة', 'Karışık Izgara Tabağı', 'Mixed grill platter', 'Karışık Izgara Tabağı'), 5000, { featured: true, popular: true, image: '/images/hero-feast.jpg', description: txt('تشكيلة سخية من المشاوي التركية للمشاركة.', 'Une généreuse sélection de grillades turques à partager.', 'A generous selection of Turkish grills to share.', 'Paylaşmak için cömert bir Türk ızgara seçkisi.') }),
+  make('karisik-izgara-tabagi', 'turkish', txt('طبق مشاوي مشكلة', 'Karışık Izgara Tabağı', 'Mixed grill platter', 'Karışık Izgara Tabağı'), 5000, { featured: true, popular: true, description: txt('تشكيلة سخية من المشاوي التركية للمشاركة.', 'Une généreuse sélection de grillades turques à partager.', 'A generous selection of Turkish grills to share.', 'Paylaşmak için cömert bir Türk ızgara seçkisi.') }),
   make('testi-guvec', 'turkish', txt('قلة فخارية · Testi Güveç', 'Testi Güveç', 'Testi güveç', 'Testi Güveç'), 3500, { isNew: true }),
   make('turk-meze', 'turkish', txt('مزة تركية — حصة واحدة', 'Türk Mezeleri · 1 Meze', 'Turkish mezze · 1 portion', 'Türk Mezeleri · 1 Meze'), 100, { vegetarian: true, description: txt('اختر واحدة: شكشوكة، حمص، لبنة بالثوم والأعشاب، سلطة الباذنجان، باذنجان بلبنة أو سلطة شمندر.', 'Choisissez une meze : Şakşuka, Humus, Haydari, Patlıcan Salatası, Yoğurtlu Patlıcan ou Pancar Mezesi.', 'Choose one: Şakşuka, Humus, Haydari, Patlıcan Salatası, Yoğurtlu Patlıcan or Pancar Mezesi.', 'Bir meze seçin: Şakşuka, Humus, Haydari, Patlıcan Salatası, Yoğurtlu Patlıcan veya Pancar Mezesi.') }),
   make('karisik-meze', 'turkish', txt('طبق مزة مشكلة', 'Karışık Meze Tabağı', 'Mixed mezze platter', 'Karışık Meze Tabağı'), 600, { vegetarian: true, popular: true }),
@@ -93,14 +84,14 @@ export const menuItems: MenuItem[] = [
   make('ayran', 'turkish', txt('عيران', 'Ayran', 'Ayran', 'Ayran'), 150, { vegetarian: true }),
 
   // Burgers
-  make('smash-burger', 'burgers', txt('سماش برغر', 'Smash burger', 'Smash burger', 'Smash burger'), 300, { featured: true, popular: true, image: '/images/burger.jpg', description: txt('لحم سماش طازج، جبن ذائب وصوص البيت.', 'Fresh smashed beef, melted cheese and house sauce.', 'Fresh smashed beef, melted cheese and house sauce.', 'Taze smash et, eriyen peynir ve ev sosu.') }),
-  make('double-smash', 'burgers', txt('دبل سماش برغر', 'Double smash burger', 'Double smash burger', 'Double smash burger'), 500, { popular: true, image: '/images/burger.jpg' }),
-  make('shawarma-burger', 'burgers', txt('برغر شاورما', 'Shawarma burger', 'Shawarma burger', 'Shawarma burger'), 350, { image: '/images/burger.jpg' }),
-  make('crispy-burger', 'burgers', txt('كريسبي برغر', 'Crispy burger', 'Crispy burger', 'Crispy burger'), 350, { popular: true, isNew: true, image: '/images/burger.jpg' }),
+  make('smash-burger', 'burgers', txt('سماش برغر', 'Smash burger', 'Smash burger', 'Smash burger'), 300, { featured: true, popular: true, description: txt('لحم سماش طازج، جبن ذائب وصوص البيت.', 'Fresh smashed beef, melted cheese and house sauce.', 'Fresh smashed beef, melted cheese and house sauce.', 'Taze smash et, eriyen peynir ve ev sosu.') }),
+  make('double-smash', 'burgers', txt('دبل سماش برغر', 'Double smash burger', 'Double smash burger', 'Double smash burger'), 500, { popular: true }),
+  make('shawarma-burger', 'burgers', txt('برغر شاورما', 'Shawarma burger', 'Shawarma burger', 'Shawarma burger'), 350),
+  make('crispy-burger', 'burgers', txt('كريسبي برغر', 'Crispy burger', 'Crispy burger', 'Crispy burger'), 350, { popular: true, isNew: true }),
 
   // Tacos
-  make('tacos-poulet', 'tacos', txt('تاكوس دجاج', 'Tacos Poulet', 'Chicken tacos', 'Tavuklu tacos'), 450, { popular: true, image: '/images/shawarma.jpg' }),
-  make('tacos-shawarma', 'tacos', txt('تاكوس شاورما', 'Tacos Shawarma', 'Shawarma tacos', 'Shawarma tacos'), 450, { image: '/images/shawarma.jpg' }),
+  make('tacos-poulet', 'tacos', txt('تاكوس دجاج', 'Tacos Poulet', 'Chicken tacos', 'Tavuklu tacos'), 450, { popular: true }),
+  make('tacos-shawarma', 'tacos', txt('تاكوس شاورما', 'Tacos Shawarma', 'Shawarma tacos', 'Shawarma tacos'), 450),
   make('tacos-viande', 'tacos', txt('تاكوس لحم', 'Tacos Viande', 'Beef tacos', 'Etli tacos'), 550),
   make('tacos-mixte', 'tacos', txt('تاكوس مشكل', 'Tacos Mixte', 'Mixed tacos', 'Karışık tacos'), 600, { popular: true }),
 
@@ -115,14 +106,14 @@ export const menuItems: MenuItem[] = [
   make('tenders-8', 'tenders', txt('٨ تندرز + بطاطس', '8 Tenders + frites', '8 tenders + fries', '8 Tenders + patates'), 1450),
 
   // Plates and hot starters
-  make('plat-shawarma', 'plats', txt('طبق شاورما', 'Plat Shawarma', 'Shawarma plate', 'Shawarma tabağı'), 700, { popular: true, image: '/images/shawarma.jpg', description: txt('سلطة، أرز، بطاطس وشاورما.', 'Salade, riz, frites et shawarma.', 'Salad, rice, fries and shawarma.', 'Salata, pilav, patates ve shawarma.') }),
+  make('plat-shawarma', 'plats', txt('طبق شاورما', 'Plat Shawarma', 'Shawarma plate', 'Shawarma tabağı'), 700, { popular: true, description: txt('سلطة، أرز، بطاطس وشاورما.', 'Salade, riz, frites et shawarma.', 'Salad, rice, fries and shawarma.', 'Salata, pilav, patates ve shawarma.') }),
   make('assiette-shawarma-riz', 'plats', txt('طبق شاورما وأرز', 'Assiette Shawarma & Riz', 'Shawarma & rice plate', 'Shawarma & pilav tabağı'), 800, { description: txt('شاورما مع أرز.', 'Shawarma accompagné de riz.', 'Shawarma served with rice.', 'Pilav eşliğinde shawarma.') }),
   make('soupe-jour', 'hot', txt('شوربة اليوم', 'Soupe du Jour', 'Soup of the day', 'Günün çorbası'), 250, { vegetarian: true }),
   make('barquette-frites', 'hot', txt('سلة بطاطس مقلية', 'Barquette de Frites', 'Basket of fries', 'Patates kızartması sepeti'), 100, { vegetarian: true }),
   make('assiette-riz', 'hot', txt('طبق أرز', 'Assiette de Riz', 'Plate of rice', 'Pilav tabağı'), 200, { vegetarian: true }),
 
   // Shawarma sandwiches and salads
-  make('libanais-shawarma', 'sandwiches', txt('لبناني بالشاورما', 'Libanais au Shawarma', 'Lebanese shawarma bread', 'Lavaş shawarma'), 350, { popular: true, image: '/images/shawarma.jpg' }),
+  make('libanais-shawarma', 'sandwiches', txt('لبناني بالشاورما', 'Libanais au Shawarma', 'Lebanese shawarma bread', 'Lavaş shawarma'), 350, { popular: true }),
   make('matlona-shawarma', 'sandwiches', txt('مطلوة بالشاورما', 'Matloua au Shawarma', 'Matloua shawarma', 'Matloua shawarma'), 350),
   make('petit-pain-shawarma', 'sandwiches', txt('خبز صغير بالشاورما', 'Petit pain au shawarma', 'Small roll shawarma', 'Küçük ekmek shawarma'), 350),
   make('salade-cesar', 'salads', txt('سلطة سيزر', 'Salade César', 'Caesar salad', 'Sezar salata'), 700, { popular: true }),
@@ -131,7 +122,7 @@ export const menuItems: MenuItem[] = [
   // Hot drinks
   make('cappuccino', 'drinks', txt('كابتشينو', 'Cappuccino', 'Cappuccino', 'Cappuccino'), 500, { popular: true }),
   make('mocha', 'drinks', txt('موكا', 'Mocha', 'Mocha', 'Mocha'), 400),
-  make('matcha', 'drinks', txt('ماتشا', 'Matcha', 'Matcha', 'Matcha'), 500, { vegetarian: true }),
+  make('matcha', 'drinks', txt('ماتشا', 'Matcha', 'Matcha', 'Matcha'), 400, { vegetarian: true }),
   make('flat-white', 'drinks', txt('فلات وايت', 'Flat White', 'Flat White', 'Flat White'), 400),
   make('infusion', 'drinks', txt('منقوع أعشاب', 'Infusion', 'Herbal infusion', 'Bitki çayı'), 200, { vegetarian: true }),
   make('cafe', 'drinks', txt('قهوة', 'Café', 'Coffee', 'Kahve'), 200),
@@ -173,19 +164,19 @@ export const menuItems: MenuItem[] = [
   make('fruits-secs-simple', 'desserts', txt('فواكه جافة بسيطة', 'Fruits secs · Simple', 'Simple dried fruits', 'Sade kuru meyve'), 500, { vegetarian: true }),
   make('fruits-secs-tea', 'desserts', txt('فواكه جافة + شاي', 'Fruits secs · Simple + tea', 'Dried fruits + tea', 'Kuru meyve + çay'), 700, { vegetarian: true }),
   make('salade-fruits', 'desserts', txt('سلطة فواكه', 'Salade de Fruits', 'Fruit salad', 'Meyve salatası'), 400, { vegetarian: true }),
-  make('cheesecake-classic', 'desserts', txt('تشيز كيك كلاسيك', 'Cheesecake', 'Classic cheesecake', 'Klasik cheesecake'), 400, { featured: true, popular: true, image: '/images/cheesecake.jpg' }),
-  make('cheesecake-nutella', 'desserts', txt('تشيز كيك نوتيلا', 'Cheesecake Nutella', 'Nutella cheesecake', 'Nutellalı cheesecake'), 450, { image: '/images/cheesecake.jpg' }),
-  make('cheesecake-oreo', 'desserts', txt('تشيز كيك أوريو', 'Cheesecake Oreo', 'Oreo cheesecake', 'Oreo cheesecake'), 450, { image: '/images/cheesecake.jpg' }),
-  make('cheesecake-lotus', 'desserts', txt('تشيز كيك لوتس', 'Cheesecake Lotus', 'Lotus cheesecake', 'Lotus cheesecake'), 450, { image: '/images/cheesecake.jpg' }),
-  make('cheesecake-bueno', 'desserts', txt('تشيز كيك بوينو', 'Cheesecake Bueno', 'Bueno cheesecake', 'Bueno cheesecake'), 450, { image: '/images/cheesecake.jpg' }),
-  make('cheesecake-pistache', 'desserts', txt('تشيز كيك فستق', 'Cheesecake Pistache', 'Pistachio cheesecake', 'Antep fıstıklı cheesecake'), 500, { image: '/images/cheesecake.jpg' }),
+  make('cheesecake-classic', 'desserts', txt('تشيز كيك كلاسيك', 'Cheesecake', 'Classic cheesecake', 'Klasik cheesecake'), 400, { featured: true, popular: true }),
+  make('cheesecake-nutella', 'desserts', txt('تشيز كيك نوتيلا', 'Cheesecake Nutella', 'Nutella cheesecake', 'Nutellalı cheesecake'), 450),
+  make('cheesecake-oreo', 'desserts', txt('تشيز كيك أوريو', 'Cheesecake Oreo', 'Oreo cheesecake', 'Oreo cheesecake'), 450),
+  make('cheesecake-lotus', 'desserts', txt('تشيز كيك لوتس', 'Cheesecake Lotus', 'Lotus cheesecake', 'Lotus cheesecake'), 450),
+  make('cheesecake-bueno', 'desserts', txt('تشيز كيك بوينو', 'Cheesecake Bueno', 'Bueno cheesecake', 'Bueno cheesecake'), 450),
+  make('cheesecake-pistache', 'desserts', txt('تشيز كيك فستق', 'Cheesecake Pistache', 'Pistachio cheesecake', 'Antep fıstıklı cheesecake'), 500),
   make('crepe-nutella', 'desserts', txt('كريب نوتيلا', 'Crêpe / Pancake / Gaufre · Nutella', 'Nutella crêpe / pancake / waffle', 'Nutellalı krep / pancake / waffle'), 350, { vegetarian: true }),
   make('crepe-banane', 'desserts', txt('كريب موز', 'Crêpe / Pancake / Gaufre · Banane', 'Banana crêpe / pancake / waffle', 'Muzlu krep / pancake / waffle'), 450, { vegetarian: true }),
   make('crepe-fruits', 'desserts', txt('كريب فواكه', 'Crêpe / Pancake / Gaufre · Fruits', 'Fruit crêpe / pancake / waffle', 'Meyveli krep / pancake / waffle'), 650, { vegetarian: true }),
-  make('baklava', 'desserts', txt('بقلاوة', 'Baklava', 'Baklava', 'Baklava'), 250, { featured: true, popular: true, image: '/images/baklava.jpg', description: txt('طبقات مقرمشة، فستق وشراب متوازن.', 'Crisp layers, pistachio and balanced syrup.', 'Crisp layers, pistachio and balanced syrup.', 'Çıtır katmanlar, Antep fıstığı ve dengeli şerbet.') }),
-  make('kunefe', 'desserts', txt('كنافة', 'Künefe', 'Künefe', 'Künefe'), 450, { popular: true, image: '/images/baklava.jpg' }),
+  make('baklava', 'desserts', txt('بقلاوة', 'Baklava', 'Baklava', 'Baklava'), 250, { featured: true, popular: true, description: txt('طبقات مقرمشة، فستق وشراب متوازن.', 'Crisp layers, pistachio and balanced syrup.', 'Crisp layers, pistachio and balanced syrup.', 'Çıtır katmanlar, Antep fıstığı ve dengeli şerbet.') }),
+  make('kunefe', 'desserts', txt('كنافة', 'Künefe', 'Künefe', 'Künefe'), 450, { popular: true }),
   make('kazandibi', 'desserts', txt('كازانديبي', 'Kazandibi', 'Kazandibi', 'Kazandibi'), 250),
-  make('san-sebastian', 'desserts', txt('سان سيباستيان', 'San Sebastian', 'San Sebastian cheesecake', 'San Sebastian cheesecake'), 600, { popular: true, image: '/images/cheesecake.jpg', description: txt('إضافة اختيارية +100 دج: شوكولاتة (نوتيلا)، فستق أو فراولة.', 'Supplément optionnel +100 DA : chocolat (Nutella), pistache ou framboise.', 'Optional +100 DA topping: chocolate (Nutella), pistachio or raspberry.', 'İsteğe bağlı +100 DA ekleme: çikolata (Nutella), fıstık veya ahududu.') }),
+  make('san-sebastian', 'desserts', txt('سان سيباستيان', 'San Sebastian', 'San Sebastian cheesecake', 'San Sebastian cheesecake'), 600, { popular: true, description: txt('إضافة اختيارية +100 دج: شوكولاتة (نوتيلا)، فستق أو فراولة.', 'Supplément optionnel +100 DA : chocolat (Nutella), pistache ou framboise.', 'Optional +100 DA topping: chocolate (Nutella), pistachio or raspberry.', 'İsteğe bağlı +100 DA ekleme: çikolata (Nutella), fıstık veya ahududu.') }),
   make('tiramisu', 'desserts', txt('تيراميسو', 'Tiramisu', 'Tiramisu', 'Tiramisu'), 400, { popular: true, description: txt('إضافة اختيارية +100 دج: فراولة أو توت.', 'Supplément optionnel +100 DA : framboise ou mûre.', 'Optional +100 DA topping: raspberry or mulberry.', 'İsteğe bağlı +100 DA ekleme: ahududu veya dut.') }),
 ];
 

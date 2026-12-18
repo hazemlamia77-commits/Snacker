@@ -255,6 +255,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .menu-more-wrap { display: flex; justify-content: center; margin-top: 32px; }
 .menu-footnote { display: flex; align-items: flex-start; gap: 8px; max-width: 800px; margin: 35px auto 0; color: #8f777e; font-size: 10px; line-height: 1.7; text-align: center; }
 .menu-footnote svg { flex: 0 0 auto; margin-top: 2px; color: var(--gold); }
+.image-concept-note { margin-top: 10px; }
+.featured-section .image-concept-note { margin-top: 25px; color: #8f777e; }
 .empty-search { display: flex; flex-direction: column; align-items: center; padding: 65px 20px; border: 1px dashed rgba(201, 155, 95, .3); border-radius: 15px; text-align: center; }
 .empty-search > span { display: grid; place-items: center; width: 65px; height: 65px; border-radius: 50%; background: rgba(201, 155, 95, .1); color: var(--gold); }
 .empty-search h3 { margin: 18px 0 7px; font-family: var(--font-display); font-size: 27px; font-weight: 500; }
